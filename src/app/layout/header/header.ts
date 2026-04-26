@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatToolbar } from '@angular/material/toolbar';
 import { HeaderActions } from '../header-actions/header-actions';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-header',
@@ -9,11 +10,21 @@ import { HeaderActions } from '../header-actions/header-actions';
   template: `
     <mat-toolbar class="w-full elevated py-2">
       <div class="max-w-[1200px] mx-auto w-full flex items-center justify-between">
-        <span>Modern Store</span>
-        <app-header-actions/>
+        <button
+          class="cursor-pointer text-2xl font-semibold text-gray-800 transition-all duration-300
+                 hover:text-blue-600 hover:scale-105 active:scale-95"
+        >
+          <span (click)="refresh()">Modern Store</span>
+        </button>
+        <app-header-actions />
       </div>
     </mat-toolbar>
   `,
   styles: ``,
 })
-export class Header {}
+export class Header {
+  router = inject(Router);
+  refresh() {
+    this.router.navigate(['/']);
+  }
+}

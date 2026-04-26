@@ -8,17 +8,18 @@ import { MatIcon } from '@angular/material/icon';
   imports: [MatButton, RouterLink, MatIcon],
   template: ` <button
     matButton="text"
-    [routerLink]="navigateTo() ?? null"
+    [routerLink]="navigateTo()"
     class="-ms-2 flex items-center gap-1"
   >
     <mat-icon>arrow_back</mat-icon>
     <!-- {{ label() }} -->
-      <ng-content/>
+    <ng-content />
   </button>`,
   styles: `
-  :host {
-    display: block;
-  }`,
+    :host {
+      display: block;
+    }
+  `,
 })
 export class BackButton {
   // label = input('');

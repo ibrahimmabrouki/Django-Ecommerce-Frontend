@@ -1,6 +1,7 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, inject } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
+import { EcommerceStore } from '../../ecommerce.store';
 
 @Component({
   selector: 'app-qty-selector',
@@ -11,12 +12,12 @@ import { MatIcon } from '@angular/material/icon';
         <button
           matIconButton
           [disabled]="quantity() === 1"
-          (click)="qtyUpdated.emit(quantity() - 1)"
+          (click)="updateQuantity(quantity() - 1)"
         >
           <mat-icon>remove</mat-icon>
         </button>
         <div class="px-3">{{ quantity() }}</div>
-        <button matIconButton (click)="qtyUpdated.emit(quantity() + 1)">
+        <button matIconButton (click)="updateQuantity(quantity() + 1)">
           <mat-icon>add</mat-icon>
         </button>
       </div>
@@ -26,5 +27,13 @@ import { MatIcon } from '@angular/material/icon';
 })
 export class QtySelector {
   quantity = input(0);
-  qtyUpdated = output<number>();
+  productId = input.required<number>();
+  store = inject(EcommerceStore);
+
+  updateQuantity(newQty: number) {
+    this.store.setItemQuantity({
+      productId: this.productId(),
+      quantity: newQty,
+    });
+  }
 }

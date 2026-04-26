@@ -26,7 +26,7 @@ import { MatIcon } from '@angular/material/icon';
       <!-- part of fr1 -->
       <app-qty-selector
         [quantity]="item().quantity"
-        (qtyUpdated)="store.setItemQuantity({ productId: item().product.id, quantity: $event })"
+        [productId]="item().product.id"
       ></app-qty-selector>
 
       <div class="flex flex-col items-end">

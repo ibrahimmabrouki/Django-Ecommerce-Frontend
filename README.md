@@ -1,59 +1,93 @@
-# NgEcommerce
+# ng-ecommerce
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.6.
+An Angular 21 ecommerce storefront built with standalone components, Angular Material, NgRx signals, Tailwind CSS 4, and a service-driven data layer.
 
-## Development server
+## Overview
 
-To start a local development server, run:
+This app provides a shopping flow with product browsing, category filtering, product details, wishlist management, cart management, checkout, order confirmation, and account pages.
+
+The application state is handled through a global signal store in `src/app/ecommerce.store.ts`, with backend access wrapped in services under `src/app/client-services/`.
+
+## Features
+
+- Product grid with category filtering
+- Product detail pages
+- Wishlist and cart management
+- Checkout flow and order success screen
+- Account page and profile-related dialogs
+- Auth dialogs for sign in and sign up
+- Persistent wishlist/cart state via storage sync
+
+## Tech Stack
+
+- Angular 21
+- Angular Router
+- Angular Material
+- NgRx Signals
+- @angular-architects/ngrx-toolkit
+- Tailwind CSS 4
+- Axios
+- Immer
+- Leaflet
+
+## Project Structure
+
+- `src/app/pages/` contains the routed screens
+- `src/app/components/` contains reusable UI components and dialogs
+- `src/app/layout/` contains the global header and layout pieces
+- `src/app/client-services/` contains API-facing service wrappers
+- `src/app/models/` contains app data types
+- `src/app/stores/` contains supporting stores
+- `src/app/ecommerce.store.ts` contains the main shared application store
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 20+ recommended
+- npm 10+
+
+### Install dependencies
 
 ```bash
-ng serve
+npm install
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Start the dev server
 
 ```bash
-ng generate component component-name
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Open `http://localhost:4200/` in your browser.
+
+### Build for production
 
 ```bash
-ng generate --help
+npm run build
 ```
 
-## Building
-
-To build the project run:
+### Run tests
 
 ```bash
-ng build
+npm test
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Routing
 
-## Running unit tests
+The app redirects `/` to `products/all` and exposes these main routes:
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- `products/:category`
+- `product/:productId`
+- `wishlist`
+- `cart`
+- `checkout`
+- `checkout-success`
+- `order-success`
+- `account`
 
-```bash
-ng test
-```
+## Notes
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- The app uses a global store to coordinate products, cart, wishlist, auth, and checkout state.
+- Product and category data are loaded from backend services when the store initializes.
+- Shared dialogs handle sign-in, sign-up, profile image setup, and preference updates.

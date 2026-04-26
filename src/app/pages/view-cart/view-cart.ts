@@ -6,6 +6,9 @@ import { SummarizeOrder } from '../../components/summarize-order/summarize-order
 import { MatAnchor } from '@angular/material/button';
 import { EcommerceStore } from '../../ecommerce.store';
 
+import { CartService } from '../../client-services/cart.service';
+import { CartItem } from '../../models/cart';
+
 @Component({
   selector: 'app-view-cart',
   imports: [BackButton, ListCartItems, TeaseWishlist, SummarizeOrder, MatAnchor],
@@ -24,7 +27,13 @@ import { EcommerceStore } from '../../ecommerce.store';
             <!-- here we pass it in the ng-container in order to map it to the ng-content 
                and the ng-container is empty container that will be used to hold the content only and not being rendered -->
             <ng-container actionButtons>
-              <button matButton="filled" class="w-full mt-6 py-3" (click) = "store.proceedToCheckout()">Proceed to Checkout</button>
+              <button
+                matButton="filled"
+                class="w-full mt-6 py-3"
+                (click)="store.proceedToCheckout()"
+              >
+                Proceed to Checkout
+              </button>
             </ng-container>
           </app-summarize-order>
         </div>
@@ -35,4 +44,17 @@ import { EcommerceStore } from '../../ecommerce.store';
 })
 export default class ViewCart {
   store: any = inject(EcommerceStore);
+
+  ngOnInit() {
+    const params = new URLSearchParams(window.location.search);
+
+    const canceled = params.get('canceled');
+    const orderId = params.get('order_id');
+
+    if (canceled && orderId) {
+      this.store.cancelOrder(+orderId);
+
+      window.history.replaceState({}, '', window.location.pathname);
+    }
+  }
 }

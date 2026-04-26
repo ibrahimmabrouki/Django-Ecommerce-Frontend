@@ -1,5 +1,5 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { Product } from '../../models/product';
+import { Product } from '../../models/product.models';
 import { MatAnchor, MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { EcommerceStore } from '../../ecommerce.store';
@@ -8,7 +8,7 @@ import { StarRating } from '../star-rating/star-rating';
 
 @Component({
   selector: 'app-product-card',
-  imports: [MatAnchor, MatIcon, MatIconButton, RouterLink, StarRating],
+  imports: [MatAnchor, MatIcon, RouterLink, StarRating],
   template: `
     <div
       class="relative bg-white cursor-pointer rounded-xl shadow-lg overflow-hidden flex flex-col h-full 

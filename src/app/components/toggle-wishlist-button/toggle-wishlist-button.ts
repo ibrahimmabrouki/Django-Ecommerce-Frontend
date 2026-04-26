@@ -1,5 +1,5 @@
 import { Component, inject, input } from '@angular/core';
-import { Product } from '../../models/product';
+import { Product } from '../../models/product.models';
 import { EcommerceStore } from '../../ecommerce.store';
 import { computed } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';

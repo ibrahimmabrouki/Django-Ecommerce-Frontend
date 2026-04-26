@@ -1,5 +1,5 @@
 import { Component, input, inject, computed } from '@angular/core';
-import { Product } from '../../../models/product';
+import { Product } from '../../../models/product.models';
 import { ViewPanel } from '../../../directives/view-panel';
 import { RatingSummary } from '../rating-summary/rating-summary';
 import { ViewReviewItem } from '../view-review-item/view-review-item';

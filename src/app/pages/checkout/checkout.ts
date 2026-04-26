@@ -6,12 +6,13 @@ import { SummarizeOrder } from '../../components/summarize-order/summarize-order
 import { EcommerceStore } from '../../ecommerce.store';
 import { MatAnchor } from '@angular/material/button';
 
+import { orderService } from '../../client-services/order.service';
 @Component({
   selector: 'app-checkout',
   imports: [BackButton, ShippingForm, PaymentForm, SummarizeOrder, MatAnchor],
   template: `
     <div class="mx-auto max-w-[1200px] py-6 px-4">
-      <app-back-button class="mb-6" navigateTo="/cart"> Back to Cart </app-back-button>
+      <app-back-button class="mb-6" navigateTo="/cart">Back to Cart </app-back-button>
 
       <h1 class="text-2xl font-bold mb-6">Checkout</h1>
 
@@ -37,7 +38,7 @@ import { MatAnchor } from '@angular/material/button';
               [disabled]="!store.cartItems().length"
               (click)="store.placeOrder()"
             >
-              {{ store.laoding() ? 'Placing Order...' : 'Place Order' }}
+              {{ store.loading() ? 'Placing Order...' : 'Place Order' }}
             </button>
           </ng-container>
         </app-summarize-order>

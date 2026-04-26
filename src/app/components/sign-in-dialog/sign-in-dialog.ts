@@ -6,7 +6,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { SignInParams } from '../../models/user';
+import { SignInParams } from '../../models/user.models';
 import { EcommerceStore } from '../../ecommerce.store';
 import { SignUpDialog } from '../sign-up-dialog/sign-up-dialog';
 import { MatDialog } from '@angular/material/dialog';
@@ -111,8 +111,8 @@ export class SignInDialog {
 
   signInForm = this.fb.group({
     //these initial values will appear in the form input since we already linked the form in the template above withe the fb (form group) that we created here
-    email: ['johnd@test.com', Validators.required],
-    password: ['test123', Validators.required],
+    email: ['', Validators.required],
+    password: ['', Validators.required],
   });
 
   passwordVisible = signal(false);

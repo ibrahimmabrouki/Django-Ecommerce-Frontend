@@ -1,5 +1,5 @@
 import { Component, input, signal, inject } from '@angular/core';
-import { Product } from '../../../models/product';
+import { Product } from '../../../models/product.models';
 import { TitleCasePipe } from '@angular/common';
 import { StockStatus } from '../stock-status/stock-status';
 import { QtySelector } from '../../../components/qty-selector/qty-selector';
@@ -47,7 +47,7 @@ import { StarRating } from '../../../components/star-rating/star-rating';
       <span class="text-sm font-medium">Quantity:</span>
       <app-qty-selector
         [quantity]="store.getQuantityByProductId()"
-        (qtyUpdated)="store.setItemQuantity({ productId: product().id, quantity: $event })"
+        [productId]="product().id"
       ></app-qty-selector>
     </div>
 

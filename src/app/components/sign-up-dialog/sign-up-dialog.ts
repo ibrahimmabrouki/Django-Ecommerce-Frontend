@@ -13,7 +13,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 
 import { EcommerceStore } from '../../ecommerce.store';
-import { SignUpParams } from '../../models/user';
+import { SignUpParams } from '../../models/user.models';
 import { SignInDialog } from '../sign-in-dialog/sign-in-dialog';
 
 @Component({
@@ -106,10 +106,10 @@ export class SignUpDialog {
   matDialog = inject(MatDialog);
 
   signUpForm = this.fb.group({
-    name: ['John D', Validators.required],
-    email: ['johnd@test.com', Validators.required],
-    password: ['test123', Validators.required],
-    confirmPassword: ['test123', Validators.required],
+    name: ['', Validators.required],
+    email: ['', Validators.required],
+    password: ['', Validators.required],
+    confirmPassword: ['', Validators.required],
   });
 
   signUp() {
@@ -129,6 +129,7 @@ export class SignUpDialog {
       name,
       email,
       password,
+      confirmPassword,
       checkout: this.data?.checkout,
       dialogid: this.dialogRef.id,
     } as SignUpParams);

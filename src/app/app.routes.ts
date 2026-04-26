@@ -39,4 +39,14 @@ export const routes: Routes = [
     path: 'order-success',
     loadComponent: () => import('./pages/order-success/order-success'),
   },
+
+  {
+    path: 'account',
+    loadComponent: () => import('./pages/account/account'),
+  },
+
+  {
+  path: 'checkout-success',
+  loadComponent: () => import('./pages/payment/checkout-success/checkout-success'),
+  }
 ];

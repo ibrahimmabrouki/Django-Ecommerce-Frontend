@@ -10,6 +10,7 @@ import { AddReviewParams } from '../../../models/user-reviews';
 
 @Component({
   selector: 'app-write-review',
+  standalone: true,
   imports: [
     ReactiveFormsModule,
     MatFormFieldModule,
@@ -18,61 +19,73 @@ import { AddReviewParams } from '../../../models/user-reviews';
     MatSelectModule,
   ],
   template: `
-    <div class="mb-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-      <div class="mb-5 border-b border-gray-100 pb-4">
-        <h2 class="text-xl font-semibold text-gray-900">Write a Review</h2>
-        <p class="mt-1 text-sm text-gray-500">Help others by sharing your experience.</p>
+    <div
+      class="w-full rounded-[16px] border border-[var(--color-border)]
+             bg-white/70 backdrop-blur-xl p-8
+             shadow-[0_20px_40px_rgba(0,0,0,0.12)]"
+    >
+      <!-- Header -->
+      <div class="mb-6">
+        <h2 class="text-xl font-semibold text-[var(--color-text)]">Write a Review</h2>
+        <p class="text-sm text-[var(--color-text-muted)] mt-1">
+          Share your experience with this product
+        </p>
       </div>
 
-      <form [formGroup]="reviewForm" (ngSubmit)="submitReview()" class="grid gap-4" novalidate>
-        <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <mat-form-field appearance="outline" floatLabel="always">
-            <mat-label class="w-full">Review Title</mat-label>
-            <input
-              formControlName="title"
-              matInput
-              placeholder="Summarize your review in a few words"
-              type="text"
-              class="w-full"
-            />
+      <!-- Form -->
+      <form
+        [formGroup]="reviewForm"
+        (ngSubmit)="submitReview()"
+        class="flex flex-col gap-5"
+        novalidate
+      >
+        <!-- Row -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Title -->
+          <mat-form-field appearance="outline">
+            <mat-label>Review Title</mat-label>
+            <input matInput formControlName="title" placeholder="Summarize your review" />
           </mat-form-field>
 
-          <mat-form-field appearance="outline" floatLabel="always">
-            <mat-label class="w-full">Rating</mat-label>
+          <!-- Rating -->
+          <mat-form-field appearance="outline">
+            <mat-label>Rating</mat-label>
             <mat-select formControlName="rating">
               @for (option of ratingOptions(); track option.value) {
-                <mat-option [value]="option.value">{{ option.label }}</mat-option>
+                <mat-option [value]="option.value"> ⭐ {{ option.label }} </mat-option>
               }
             </mat-select>
           </mat-form-field>
         </div>
 
-        <mat-form-field appearance="outline" floatLabel="always">
-          <mat-label class="w-full">Review</mat-label>
+        <!-- Comment -->
+        <mat-form-field appearance="outline">
+          <mat-label>Review</mat-label>
           <textarea
-            formControlName="comment"
             matInput
-            placeholder="Share your experience with this product"
+            formControlName="comment"
             rows="4"
-            class="w-full"
+            placeholder="Write your experience..."
           ></textarea>
         </mat-form-field>
 
-        <div class="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
+        <!-- Actions -->
+        <div class="flex gap-3 mt-2">
           <button
-            matButton="filled"
+            mat-flat-button
+            color="primary"
             type="submit"
-            [disabled]="store.laoding()"
-            class="w-full !py-3 !text-white"
+            class="flex-1 !py-6 !rounded-xl"
+            [disabled]="store.loading()"
           >
-            {{ store.laoding() ? 'Submitting...' : 'Submit Review' }}
+            {{ store.loading() ? 'Submitting...' : 'Submit Review' }}
           </button>
 
           <button
-            matButton="outlined"
+            mat-stroked-button
             type="button"
+            class="flex-1 !py-6 !rounded-xl"
             (click)="store.toggleWriteReview()"
-            class="w-full !py-3"
           >
             Cancel
           </button>
@@ -85,9 +98,8 @@ import { AddReviewParams } from '../../../models/user-reviews';
       width: 100%;
     }
 
-    textarea[matinput],
     textarea[matInput] {
-      min-height: 96px;
+      min-height: 100px;
       resize: vertical;
     }
   `,
@@ -116,7 +128,12 @@ export class WriteReview {
       return;
     }
 
-    const { title, comment, rating } = this.reviewForm.value;
-    this.store.addReview({ title, comment, rating } as AddReviewParams);
+    const { title, comment, rating } = this.reviewForm.getRawValue();
+
+    this.store.addReview({
+      title,
+      comment,
+      rating,
+    } as AddReviewParams);
   }
 }

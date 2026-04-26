@@ -1,5 +1,5 @@
 import { Component, input, computed } from '@angular/core';
-import { Product } from '../../../models/product';
+import { Product } from '../../../models/product.models';
 import { StarRating } from '../../../components/star-rating/star-rating';
 
 @Component({

@@ -7,6 +7,9 @@ import { RouterLink } from '@angular/router';
 import { MatBadge } from '@angular/material/badge';
 import { inject } from '@angular/core';
 import { EcommerceStore } from '../../ecommerce.store';
+import { NotificationStore } from '../../stores/notification.store';
+import { Notification } from '../../components/notification/notification';
+
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatDivider } from '@angular/material/divider';
 import { MatDialog } from '@angular/material/dialog';
@@ -25,6 +28,7 @@ import { SignUpDialog } from '../../components/sign-up-dialog/sign-up-dialog';
     MatMenuItem,
     MatMenuTrigger,
     MatDivider,
+    Notification,
   ],
   template: `
     <div class="flex items-center gap-2">
@@ -33,21 +37,45 @@ import { SignUpDialog } from '../../components/sign-up-dialog/sign-up-dialog';
       <button
         matIconButton
         routerLink="/wishlist"
+        class="group"
         [matBadge]="store.wishlistCount()"
         [matBadgeHidden]="store.wishlistCount() === 0"
       >
-        <mat-icon>favorite</mat-icon>
+        <mat-icon
+          class="transition duration-200 group-hover:!text-[var(--color-primary)] group-hover:scale-110"
+        >
+          favorite
+        </mat-icon>
       </button>
 
       <button
         matIconButton
         routerLink="/cart"
+        class="group"
         [matBadge]="store.CartCount()"
         [matBadgeHidden]="store.CartCount() === 0"
       >
-        <mat-icon>shopping_cart</mat-icon>
+        <mat-icon
+          class="transition duration-200 group-hover:!text-[var(--color-primary)] group-hover:scale-110"
+        >
+          shopping_cart</mat-icon
+        >
       </button>
 
+      <button
+        matIconButton
+        (click)="notificationStore.togglePanel()"
+        class="group"
+        [matBadge]="notificationStore.unreadCount()"
+        [matBadgeHidden]="notificationStore.unreadCount() === 0"
+      >
+        <mat-icon
+          class="transition duration-200 group-hover:!text-[var(--color-primary)] group-hover:scale-110"
+        >
+          notifications</mat-icon
+        >
+      </button>
+      <app-notification />
       @if (store.user()) {
         <!-- matMenTriggerFor is used to link the material button with the material menu -->
         <button matIconButton [matMenuTriggerFor]="userMenu">
@@ -66,9 +94,19 @@ import { SignUpDialog } from '../../components/sign-up-dialog/sign-up-dialog';
           </div>
 
           <mat-divider> </mat-divider>
-          <button class="!min-h-[32px]" mat-menu-item (click)="store.singOut()">
+          <button
+            class="!min-h-[32px] border-b border-gray-200"
+            mat-menu-item
+            (click)="store.singOut()"
+          >
             <mat-icon>logout</mat-icon>
             <span>Sign Out</span>
+          </button>
+          <mat-divider> </mat-divider>
+
+          <button class="!min-h-[32px]" mat-menu-item routerLink="/account">
+            <mat-icon>person</mat-icon>
+            <span>Account</span>
           </button>
         </mat-menu>
       } @else {
@@ -84,6 +122,7 @@ export class HeaderActions {
   //we are using the inject function to inject the EcommerceStore into our component, this will allow us to access the state of the store and use it to display the number of items in the wishlist and the cart in the header-section
 
   store: any = inject(EcommerceStore);
+  notificationStore: any = inject(NotificationStore);
 
   matDialog = inject(MatDialog);
 
